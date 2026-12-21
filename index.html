@@ -5,7 +5,7 @@
 <title>Генератор номеров</title>
 <meta name="claude:search" content="Кликер-игра «Генератор номеров» в стиле ночного фонка: барабаны крутят российский автомобильный номер, у него есть редкость от обычной до мифической и цена. Эффекты частиц, лучи света, звук, продажа и инвентарь. Похожа на игры с Яндекс Игр.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:wght@700&family=Manrope:wght@500;700;800&display=swap">
 <style>
 :root{--bg:#eceff7;--card:rgba(255,255,255,.78);--text:#12141a;--muted:#5d6577;--line:rgba(0,0,0,.1);--gl:rgba(80,90,200,.2);--rc:#8a93a6;--rc2:#5b6375;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
@@ -25,11 +25,11 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,-apple-
 .wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:16px 16px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px}
-h1{font:700 17px/1 Oswald,Arial Narrow,sans-serif;letter-spacing:.16em;margin:0;text-transform:uppercase}
-h1 span{display:block;font-size:23px;letter-spacing:.2em;background:linear-gradient(90deg,#a78bfa,#f43f5e);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font:700 13px/1 Oswald,Arial Narrow,sans-serif;letter-spacing:.14em;margin:0;text-transform:uppercase;white-space:nowrap}@media (max-width:420px){.brand svg{display:none}}
+h1 span{display:block;font-size:19px;letter-spacing:.16em;background:linear-gradient(90deg,#a78bfa,#f43f5e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .right{display:flex;gap:8px;align-items:center}
 .pill{display:flex;align-items:center;gap:7px;padding:7px 14px 7px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.pill b{font:700 18px Oswald,sans-serif;letter-spacing:.03em}
+.pill b{font:700 16px Oswald,sans-serif;letter-spacing:.03em;white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}.pill{flex:none}.top{gap:8px}
 .pill.up{animation:pu .5s}@keyframes pu{40%{transform:scale(1.1);box-shadow:0 0 22px rgba(255,200,50,.6)}}
 .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;padding:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -47,19 +47,21 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .pbox{position:relative;display:flex;justify-content:center;min-height:90px;transition:opacity .4s,transform .4s;animation:fy 4s ease-in-out infinite}
 @keyframes fy{50%{transform:translateY(-5px)}}
 .pbox.sold{opacity:.25;transform:scale(.94)}
-.plate{position:relative;display:inline-block;padding:5px;border-radius:13px;background:linear-gradient(170deg,#fff,#dfe4ea 55%,#f4f6f8);box-shadow:0 22px 40px -14px rgba(0,0,0,.7),inset 0 0 0 2px #fff,inset 0 -3px 6px rgba(0,0,0,.15);overflow:hidden;color:#0b0d12;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700}
-.plate::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);animation:sh 4.2s ease-in-out infinite}
+.plate{--pw:min(calc(100vw - 72px),380px);--u:calc(var(--pw)/52);position:relative;display:inline-block;box-sizing:border-box;width:var(--pw);height:calc(var(--u)*11.2);padding:calc(var(--u)*.5);border-radius:calc(var(--u)*1.25);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20.78'%3E%3Cpath d='M6 0l6 3.46v6.93L6 13.86 0 10.39V3.46zM0 10.39l6 3.47v6.92M12 10.39l-6 3.47' fill='none' stroke='%23000' stroke-opacity='.06' stroke-width='.7'/%3E%3C/svg%3E") 0 0/calc(var(--u)*1.2) calc(var(--u)*2.078),linear-gradient(176deg,#fff 0%,#f2f4f7 40%,#e4e8ed 100%);box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*2) calc(var(--u)*-.8) rgba(0,0,0,.65),inset 0 0 0 calc(var(--u)*.16) #c4cad2,inset 0 0 0 calc(var(--u)*.34) #fff,inset 0 calc(var(--u)*-.45) calc(var(--u)*.7) rgba(0,0,0,.12);overflow:hidden;color:#0c0e12;font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700}
+.plate::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.6),transparent 42%);pointer-events:none;border-radius:inherit}
+.plate::after{content:"";position:absolute;top:0;bottom:0;width:34%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);animation:sh 4.6s ease-in-out infinite;pointer-events:none}
 @keyframes sh{0%,55%{left:-60%}100%{left:130%}}
-.in{display:flex;align-items:stretch;border:4px solid #0b0d12;border-radius:9px}
-.ch{display:flex;align-items:center;padding:0 12px;font-size:min(12.5vw,58px);line-height:1.1;letter-spacing:.02em}
-.c{font-style:normal;display:inline-block;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.28);min-width:.5em;text-align:center}
-.c3{margin-right:.28em}.c0{margin-right:.22em}
-.rg{border-left:4px solid #0b0d12;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;min-width:20%}
-.rg b{font-size:min(9vw,42px);line-height:1;text-shadow:0 1px 0 #fff}
-.fl{display:flex;align-items:center;gap:4px;margin-top:2px}
-.flag{width:16px;height:11px;border:1px solid #0b0d12;background:linear-gradient(#fff 33%,#1c4fd6 33% 66%,#d32a2a 66%)}
-.fl em{font-style:normal;font-size:11px;letter-spacing:.05em}
-.plate.idle .c,.plate.idle .rg b{opacity:.35}
+.in{position:relative;z-index:1;display:flex;height:100%;border:calc(var(--u)*.34) solid #0b0d11;border-radius:calc(var(--u)*.9);box-shadow:0 0 0 calc(var(--u)*.07) rgba(255,255,255,.9),calc(var(--u)*.06) calc(var(--u)*.08) calc(var(--u)*.12) rgba(0,0,0,.35),inset calc(var(--u)*.05) calc(var(--u)*.07) calc(var(--u)*.1) rgba(255,255,255,.22)}
+.ch{flex:1;display:flex;align-items:center;justify-content:center}
+.c{font-style:normal;display:inline-block;text-align:center;width:calc(var(--u)*4.5);font-size:calc(var(--u)*7.5);line-height:1;color:#0c0e12;position:relative;top:calc(var(--u)*.1);text-shadow:calc(var(--u)*.05) calc(var(--u)*.07) 0 rgba(255,255,255,.95),calc(var(--u)*-.03) calc(var(--u)*-.04) calc(var(--u)*.05) rgba(0,0,0,.5)}
+.c0,.c4,.c5{width:calc(var(--u)*5.3)}.c0{margin-right:calc(var(--u)*.9)}.c3{margin-right:calc(var(--u)*1.3)}
+.rg{flex:none;width:calc(var(--u)*11.6);border-left:calc(var(--u)*.34) solid #0b0d11;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:calc(var(--u)*.2)}
+.rg .c{width:auto;font-size:calc(var(--u)*6);top:0;letter-spacing:.02em}
+.rg .c.r3{font-size:calc(var(--u)*4.9)}
+.fl{display:flex;align-items:center;gap:calc(var(--u)*.6);margin-top:calc(var(--u)*.2)}
+.fl em{font-style:normal;font-size:calc(var(--u)*2.5);line-height:1;letter-spacing:.04em;text-shadow:calc(var(--u)*.04) calc(var(--u)*.05) 0 rgba(255,255,255,.9)}
+.flag{width:calc(var(--u)*3.6);height:calc(var(--u)*2.4);border:calc(var(--u)*.14) solid #0b0d11;box-sizing:border-box;background:linear-gradient(#fff 33%,#1c4fd6 33% 66%,#d32a2a 66%)}
+.plate.idle .c{opacity:.35}
 .c.roll{animation:jt .09s linear infinite;filter:blur(1.2px)}
 @keyframes jt{50%{transform:translateY(-3px)}}
 .c.lock{animation:lk .3s ease-out}@keyframes lk{0%{transform:scale(1.5);color:var(--rc)}100%{transform:scale(1)}}
@@ -67,7 +69,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 [data-r="4"] .plate{animation:my 1.2s ease-in-out infinite alternate}
 @keyframes my{from{filter:drop-shadow(0 0 22px #ff3b5c)}to{filter:drop-shadow(0 0 36px #a855f7)}}
 .rname{position:relative;margin-top:18px;min-height:38px;font:700 30px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(90deg,var(--rc),var(--rc2),var(--rc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.rname.in{animation:rn .7s cubic-bezier(.2,.8,.2,1)}@keyframes rn{from{letter-spacing:.6em;opacity:0}to{letter-spacing:.18em;opacity:1}}
+.rname.rin{animation:rn .7s cubic-bezier(.2,.8,.2,1)}@keyframes rn{from{letter-spacing:.6em;opacity:0}to{letter-spacing:.18em;opacity:1}}
 [data-r="4"] .rname{animation:rn .7s,gs 2s linear infinite}@keyframes gs{to{background-position:-200% 0}}
 .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px;min-height:26px;font-size:12px;color:var(--muted)}
 .chips span{padding:4px 10px;border-radius:99px;border:1px solid var(--rc);background:rgba(255,255,255,.04);color:var(--text)}
@@ -87,11 +89,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .mini{background:var(--line);color:var(--text);border:0;border-radius:9px;padding:7px 11px;font:700 12px Manrope,sans-serif;cursor:pointer}
 .item{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
-.item .plate{padding:3px;border-radius:8px;box-shadow:0 6px 12px -6px rgba(0,0,0,.6)}
-.item .plate::after{display:none}.item .in{border-width:2px;border-radius:5px}
-.item .ch{font-size:22px;padding:0 6px}.item .rg{border-left-width:2px;padding:0 5px}.item .rg b{font-size:17px}.item .fl{display:none}
 .info{flex:1;min-width:0;font-size:12px;color:var(--muted)}
-.info b{display:block;font:700 14px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.info b{display:block;font:700 14px Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .empty{text-align:center;color:var(--muted);font-size:14px;padding:14px}
 .guide{margin-top:18px;font-size:13px;line-height:1.6;color:var(--muted)}
 .guide summary{cursor:pointer;font:700 15px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
@@ -115,7 +114,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .cplate .plate{filter:drop-shadow(0 0 var(--gw,8px) #ff3b5c)}
 .cplate .c.lock{color:#d0102f}
 .cbig{margin-top:26px;min-height:54px;font:700 46px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(90deg,#ff3b5c,#a855f7,#22d3ee,#ff3b5c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
-.cbig.in{opacity:1;animation:rn .9s cubic-bezier(.2,.8,.2,1),gs 2.2s linear infinite}
+.cbig.show{opacity:1;animation:rn .9s cubic-bezier(.2,.8,.2,1),gs 2.2s linear infinite}
 #cut .chips span{color:#f1f2f7}
 .cgo{display:none!important;margin-top:16px;flex:none;min-width:230px}.cgo.on{display:flex!important}
 .cskip{position:absolute!important;right:16px;top:calc(14px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;padding:8px 14px;font:700 12px Manrope,sans-serif;cursor:pointer}
@@ -128,12 +127,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .rc.show.m{box-shadow:0 0 30px -2px var(--c)}
 .rc>b{display:block;margin-top:8px;font:700 13px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .rc>span{font-size:13px;color:#cdd1dc}
-.rc .plate{padding:3px;border-radius:8px}.rc .plate::after{display:none}.rc .in{border-width:2px;border-radius:5px}.rc .ch{font-size:21px;padding:0 6px}.rc .rg{border-left-width:2px;padding:0 5px}.rc .rg b{font-size:16px}.rc .fl{display:none}
 .rfoot{position:sticky;bottom:0;max-width:480px;margin:0 auto;display:flex;gap:8px;padding:18px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(5,6,12,.97) 35%)}
 .wrap{padding-bottom:110px}
 .view{display:none}.view.on{display:block;animation:vin .35s}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--muted);padding:6px 2px;font:700 11px Manrope,sans-serif;position:relative;cursor:pointer}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:4px;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.nv{flex:1 0 46px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--muted);padding:6px 2px;font:700 11px Manrope,sans-serif;position:relative;cursor:pointer}
 .nv.on{color:var(--text)}.nv.on::before{content:"";position:absolute;top:-9px;left:25%;right:25%;height:3px;border-radius:3px;background:linear-gradient(90deg,#a78bfa,#f43f5e)}
 .nv.on svg{filter:drop-shadow(0 0 6px #a78bfa)}
 .vh{font:700 22px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:4px 2px 12px}
@@ -142,8 +140,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .cc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 50%,var(--c),transparent 60%);opacity:.22;pointer-events:none}
 .crate{width:64px;height:64px;flex:none;color:var(--c);filter:drop-shadow(0 6px 12px var(--c));animation:fy 4s ease-in-out infinite;position:relative}
 .cb,.ub{flex:1;min-width:0;position:relative}
-.cb b,.ub b{display:block;font:700 17px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.cb em,.ub em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin:2px 0 6px}
+.cb>b,.ub>b{display:block;font:700 17px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.cb>em,.ub>em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin:2px 0 6px}
 .odds{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:10.5px;color:var(--muted)}
 .odds i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
 .buy{flex:none;border:0;border-radius:12px;padding:11px 12px;font:700 13px Manrope,sans-serif;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 8px 18px -8px #db2777;cursor:pointer;position:relative}
@@ -168,8 +166,56 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .ci{flex:none;width:150px;padding:12px 6px;display:flex;justify-content:center;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--c);box-shadow:inset 0 -14px 20px -14px var(--c)}
 .ci.win{animation:wn .8s ease-out forwards}@keyframes wn{50%{transform:scale(1.18)}100%{transform:scale(1.1);box-shadow:0 0 28px var(--c)}}
 .csn{text-align:center;margin-top:26px;font:700 30px Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;min-height:40px}
-.ci .plate{padding:3px;border-radius:8px}.ci .plate::after{display:none}.ci .in{border-width:2px;border-radius:5px}.ci .ch{font-size:22px;padding:0 6px}.ci .rg{border-left-width:2px;padding:0 5px}.ci .rg b{font-size:17px}.ci .fl{display:none}
+.cmbw{position:relative}
+.cmb{margin:12px auto 0;max-width:380px;padding:10px 14px;border-radius:14px;text-align:left;background:linear-gradient(135deg,rgba(255,176,32,.14),rgba(255,59,92,.1));border:1px solid rgba(255,176,32,.45);animation:vin .5s}
+.cmb b{display:block;font:700 14px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffb020}
+.cmb span{display:block;font-size:12.5px;line-height:1.45;margin-top:3px}
+.cmb small{display:block;font-size:10.5px;color:var(--muted);margin-top:5px}
+#cut .cmb{margin-top:14px}#cut .cmb span{color:#f1f2f7}
+.bar{height:6px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.bar s{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#f43f5e)}
+.rk{font-size:22px!important;background:linear-gradient(90deg,#a78bfa,#f43f5e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats2{display:flex;gap:8px;margin-bottom:6px}.stats2 div{flex:1;text-align:center;padding:10px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.stats2 b{display:block;font:700 18px Oswald,sans-serif;color:var(--text);margin-bottom:2px}
+.sec2{font:700 14px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:20px 2px 8px}
+.achs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ach{padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);opacity:.5}.ach.on{opacity:1;border-color:#22c55e}.ach b{display:block;font:700 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}.ach em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin:2px 0 4px}.ach span{font-size:11px;color:#22c55e;font-weight:700}
+.alb{display:flex;flex-wrap:wrap;gap:5px}.alb i{font:700 11px Oswald,sans-serif;font-style:normal;padding:3px 7px;border-radius:7px;background:var(--line);color:var(--muted)}.alb i.on{color:#fff;background:#3b9bff}.alb i.on.e{background:linear-gradient(135deg,#ffb020,#ff6a1a)}.alb i.on.g{background:#b36bff}
+.mile{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:11px}.mile span{padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}.mile span.on{border-color:#22c55e;color:#22c55e}
+#nav .nv{font-size:10px;padding:6px 0}
+#pk{position:fixed;inset:0;z-index:56;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);color:#f1f2f7}
+#pk.on{display:flex;animation:cin .25s}
+.pkc{width:100%;max-width:480px;max-height:75vh;overflow:auto;background:#12141c;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.pkh{display:flex;justify-content:space-between;align-items:center;font:700 16px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+#pk .item{border-color:rgba(255,255,255,.1)}
+.mkf{display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:8px;margin-bottom:8px}
+.mkf label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.mkf select,.mkf input{width:100%;margin-top:4px;padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:700 18px Oswald,sans-serif;text-align:center}
+.mkp{text-align:center;padding:14px 0 6px}
+.mkn{font-size:12px;color:var(--muted);text-align:center;margin:4px 0 10px;min-height:32px}
+.tag{display:inline-block;font:700 10px Oswald,sans-serif;letter-spacing:.14em;padding:2px 8px;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#6366f1);color:#fff;margin-left:6px;vertical-align:middle}
+.cc.lock{opacity:.55}
+.star{color:#ffb020}
+.item .plate{--pw:128px}.rc .plate{--pw:138px}.ci .plate{--pw:132px}.ub .plate{--pw:118px;margin-top:6px}
+.item .plate::after,.rc .plate::after,.ci .plate::after,.ub .plate::after{display:none}
+.item .plate,.rc .plate,.ci .plate,.ub .plate{box-shadow:0 calc(var(--u)*.8) calc(var(--u)*1.2) calc(var(--u)*-.5) rgba(0,0,0,.6),inset 0 0 0 calc(var(--u)*.16) #c4cad2,inset 0 0 0 calc(var(--u)*.34) #fff}
+#cut .plate{--pw:min(calc(100vw - 80px),400px)}
+.pbox{min-height:80px}
 .shake{animation:sk .7s}@keyframes sk{10%,50%,90%{transform:translate(-6px,3px)}30%,70%{transform:translate(6px,-3px)}}
+
+/* Дополнительный игровой мир и расширенная статистика */
+.worldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.worldcard{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px;min-width:0}
+.worldcard h3{font:700 15px Oswald,sans-serif;letter-spacing:.04em;margin:0 0 6px}
+.worldcard p,.worldcard small{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 9px;display:block}
+.worldcard .buy{width:100%;margin-top:5px}
+.worldwide{grid-column:1/-1}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.statbox{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.statbox b{display:block;font:700 20px Oswald,sans-serif;margin-bottom:3px;overflow-wrap:anywhere}
+.statbox span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.historyrow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}
+.historyrow:last-child{border:0}.historyrow b{display:block}.historyrow em{color:var(--muted);font-style:normal}
+.progressline{height:7px;border-radius:20px;background:var(--line);overflow:hidden;margin:7px 0}.progressline i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899);border-radius:20px}
+@media(max-width:390px){.worldgrid{grid-template-columns:1fr}.worldwide{grid-column:auto}.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -187,6 +233,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
  <div class="pbox" id="plateBox"></div>
  <div class="rname" id="rname"></div>
  <div class="chips" id="tags"></div>
+ <div class="cmbw" id="cmb"></div>
  <div class="price" id="price"></div>
  <div class="row" id="actions"><button class="btn sell" id="btnSell"></button><button class="btn keep" id="btnKeep"></button></div>
  <div class="brow"><button class="spin" id="btnSpin"></button><button class="spin s10" id="btnSpin10" aria-label="Крутить пакетом"></button></div><button class="autob" id="btnAuto"></button>
@@ -194,9 +241,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <div class="sec"><span id="invTitle">Инвентарь</span><button class="mini" id="btnSellCheap">Продать обычные и редкие</button></div>
 <section class="card" id="inv"></section>
 <details class="card guide"><summary>Как считается редкость</summary><div id="guide"></div></details></div>
-<div class="view" id="v-cases"></div><div class="view" id="v-up"></div><div class="view" id="v-gar"></div>
+<div class="view" id="v-cases"></div><div class="view" id="v-up"></div><div class="view" id="v-gar"></div><div class="view" id="v-pro"></div><div class="view" id="v-mk"></div><div class="view" id="v-world"></div>
 </main>
-<nav id="nav"></nav><div id="toast"></div><div id="cs"></div>
+<nav id="nav"></nav><div id="toast"></div><div id="cs"></div><div id="pk"></div>
 <div id="cut"></div><div id="res"></div>
 <script>
 var LET="АВЕКМНОРСТУХ".split("");
@@ -212,7 +259,7 @@ var RAR=[
  {n:"Легендарный",min:45,base:100000,c:"#ffb020",c2:"#ff6a1a",p:["#ffb020","#ffd96a","#ff6a1a","#fff"]},
  {n:"Мифический",min:75,base:1000000,c:"#ff3b5c",c2:"#a855f7",p:["#ff3b5c","#a855f7","#22d3ee","#ffd96a","#fff"]}
 ];
-var CAP=15,S={bal:0,inv:[],spins:0,sold:0,best:null,mute:0,up:{inv:0,spd:0,multi:0,auto:0},cars:[],t:0,autoOn:0},cur=null,busy=false,shown=0;
+var CAP=15,S={bal:0,inv:[],spins:0,sold:0,best:null,mute:0,up:{inv:0,spd:0,multi:0,auto:0},cars:[],t:0,autoOn:0,reg:{},cm:{},ach:{},mile:[],cs:0,fr:0,mx:0,dq:null,ld:"",sk:0,bk:"",cp:{},ord:null,stars:0},cur=null,busy=false,shown=0;
 var $=function(i){return document.getElementById(i)};
 function rnd(n){return Math.floor(Math.random()*n)}
 function pick(a){return a[rnd(a.length)]}
@@ -223,13 +270,13 @@ var I={
  bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>',
  on:'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 7a7 7 0 0 1 0 10"/></svg>',
  off:'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>'};
-function load(){try{var s=localStorage.getItem("plategame");if(s){var o=JSON.parse(s);if(o&&o.inv)S=o}}catch(e){}S.up=S.up||{};["inv","spd","multi","auto"].forEach(function(k){S.up[k]=S.up[k]||0});S.cars=S.cars||[]}
-function save(){try{localStorage.setItem("plategame",JSON.stringify(S))}catch(e){}}
+function load(){S.hist=[];S.auctions=0;S.auctionEarn=0;S.workshop=0;S.expeditions=0;S.regionsFound={};S.secretClaims={};S.museum=0;S.biz=0;S.bizLevel=0;S.eventsDone=0;S.totalEarn=0;S.totalSpent=0;S.autoOn=0}
+function save(){/* Сохранение отключено: прогресс живёт только до перезагрузки страницы. */}
 
 /* ---------- логика номеров ---------- */
 function genRegion(){var r=Math.random();if(r<.03)return pick(ELITE);if(r<.15)return pick(GOOD);return pick(NORMAL)}
-var FORCE_MYTHIC=false; /* ТЕСТ: поставь false, чтобы вернуть обычные шансы */
-function gen(){if(FORCE_MYTHIC){var L=pick(LET),n=String(1+rnd(9));return{l1:L,d:n+n+n,l2:L,l3:L,reg:pick(ELITE)}}return gen0()}
+var FORCE_MYTHIC=0; /* ТЕСТ: шанс мифического на обычной крутке и в ×N (.2 = 20%). Поставь 0, чтобы вернуть обычные шансы */
+function gen(){if(Math.random()<FORCE_MYTHIC){var L=pick(LET),n=String(1+rnd(9));return{l1:L,d:n+n+n,l2:L,l3:L,reg:pick(ELITE)}}return gen0()}
 function gen0(){var d=String(1+rnd(999));while(d.length<3)d="0"+d;return{l1:pick(LET),d:d,l2:pick(LET),l3:pick(LET),reg:genRegion()}}
 function analyze(p){
  var tags=[],a=+p.d[0],b=+p.d[1],c=+p.d[2],n=+p.d,dp=0,lp=0,rp=0;
@@ -245,7 +292,7 @@ function analyze(p){
  if(p.l1===p.l2&&p.l2===p.l3){lp+=35;tags.push("Три одинаковые буквы")}
  else{if(p.l2===p.l3){lp+=6;tags.push("Парные буквы")}if(p.l1===p.l3){lp+=5;tags.push("Зеркало букв")}}
  if(WORDS.indexOf(ls)>=0){lp+=10;tags.push("Слово «"+ls+"»")}
- if(ls==="ЕКХ"){lp+=25;tags.push("Серия ЕКХ")}
+ var cm=comboOf(p);if(cm){lp+=cm.b;tags.push((cm.b?"Спецсерия ":"Серия ")+ls+" "+p.reg)}
  var mult=1;
  if(ELITE.indexOf(p.reg)>=0){rp=12;mult=3;tags.push("Блатной регион "+p.reg)}
  else if(GOOD.indexOf(p.reg)>=0){rp=4;mult=1.5;tags.push("Хороший регион "+p.reg)}
@@ -256,7 +303,7 @@ function analyze(p){
  return{p:p,plate:p.l1+p.d+p.l2+p.l3+" "+p.reg,pts:pts,ri:ri,tags:tags,price:price};
 }
 function plateHTML(p,idle){
- return'<div class="plate'+(idle?' idle':'')+'"><div class="in"><div class="ch"><i class="c c0">'+p.l1+'</i><i class="c c1">'+p.d[0]+'</i><i class="c c2">'+p.d[1]+'</i><i class="c c3">'+p.d[2]+'</i><i class="c c4">'+p.l2+'</i><i class="c c5">'+p.l3+'</i></div><div class="rg"><b class="c c6">'+p.reg+'</b><div class="fl"><span class="flag"></span><em>RUS</em></div></div></div></div>';
+ return'<div class="plate'+(idle?' idle':'')+'"><div class="in"><div class="ch"><i class="c c0">'+p.l1+'</i><i class="c c1">'+p.d[0]+'</i><i class="c c2">'+p.d[1]+'</i><i class="c c3">'+p.d[2]+'</i><i class="c c4">'+p.l2+'</i><i class="c c5">'+p.l3+'</i></div><div class="rg"><b class="c c6'+(p.reg.length>2?' r3':'')+'">'+p.reg+'</b><div class="fl"><em>RUS</em><span class="flag"></span></div></div></div></div>';
 }
 
 /* ---------- звук ---------- */
@@ -278,7 +325,7 @@ function loop(){
  for(var i=P.length-1;i>=0;i--){var q=P[i];
   if(q.t){q.age++;if(q.age<0)continue;if(q.age<16){q.x+=q.vx;q.y+=q.vy;q.vx*=.92;q.vy*=.92}else{q.x+=(q.t.x-q.x)*.16;q.y+=(q.t.y-q.y)*.16;if(Math.abs(q.t.x-q.x)+Math.abs(q.t.y-q.y)<18){P.splice(i,1);continue}}}
   else{q.vx*=.985;q.vy+=q.g;q.x+=q.vx;q.y+=q.vy;q.l-=q.d;if(q.l<=0){P.splice(i,1);continue}}
-  cx.globalAlpha=Math.max(0,q.l);cx.fillStyle=q.c;cx.shadowColor=q.c;cx.shadowBlur=10;
+  cx.globalAlpha=Math.max(0,q.l);cx.fillStyle=q.c;cx.shadowColor=q.c;cx.shadowBlur=P.length>140?0:10;
   cx.beginPath();cx.arc(q.x,q.y,q.s*(q.t?1:q.l),0,6.283);cx.fill();
  }
  cx.shadowBlur=0;cx.globalAlpha=1;
@@ -295,21 +342,61 @@ function setBal(v,anim){
  var p=$("balPill");p.classList.remove("up");void p.offsetWidth;p.classList.add("up");
 }
 
+
+/* ---------- дополнительные системы: коллекции, аукцион, экспедиции, бизнес ---------- */
+function logEvent(type,detail,amount){S.hist.unshift({d:new Date().toLocaleString("ru-RU"),type:type,detail:detail||"",amount:amount||0});if(S.hist.length>100)S.hist.length=100}
+function world(){
+ var regions=Object.keys(S.reg).length, total=ALLREG.length, secret=Object.keys(S.cm).length;
+ var nextMuseum=Math.min(100,Math.floor(regions/total*100));
+ var eventName=(new Date().getMonth()+1===12)?"Зимний сезон":"Охота за редкостями";
+ var h='<div class="vh">Автомир</div><div class="note">Дополнительные активности работают прямо в браузере. Аукцион проходит с виртуальными коллекционерами — онлайн-соперников пока нет.</div>';
+ h+='<div class="worldgrid">';
+ h+='<div class="worldcard"><h3>Аукционный дом</h3><p>Продай один номер случайному коллекционеру. Чем выше редкость, тем щедрее ставка. Бонус к цене — до ×2,4.</p><small>Проведено торгов: '+S.auctions+' · заработано: '+fmt(S.auctionEarn)+'</small><button class="buy" data-world="auction" '+(!S.inv.length?'disabled':'')+'>Выставить номер</button></div>';
+ h+='<div class="worldcard"><h3>Мастерская</h3><p>Детейлинг и предпродажная подготовка одного номера повышают его цену на 25%. Услуга стоит 20% от текущей цены.</p><small>Обработано номеров: '+S.workshop+'</small><button class="buy" data-world="workshop" '+(!S.inv.length?'disabled':'')+'>Улучшить номер</button></div>';
+ h+='<div class="worldcard"><h3>Региональные экспедиции</h3><p>Отправляйся за новыми регионами. Экспедиция стоит 25 000 ₽, приносит награду и открывает регион в альбоме.</p><small>Экспедиций завершено: '+S.expeditions+' · открыто регионов: '+regions+'/'+total+'</small><button class="buy" data-world="trip" '+(S.bal<25000?'disabled':'')+'>Отправиться · 25 000 ₽</button></div>';
+ h+='<div class="worldcard"><h3>Автобизнес</h3><p>Развивай собственную площадку. Каждый уровень добавляет пассивный доход, пока игра открыта.</p><small>Уровень бизнеса: '+S.bizLevel+' · доход: '+fmt(S.bizLevel*2500)+' / мин</small><button class="buy" data-world="business" '+(S.bizLevel>=10||S.bal<Math.round(50000*Math.pow(1.8,S.bizLevel))?'disabled':'')+'>Развить · '+fmt(Math.round(50000*Math.pow(1.8,S.bizLevel)))+'</button></div>';
+ h+='<div class="worldcard"><h3>Музей номеров</h3><p>Заполняй альбом регионов и открывай музейные награды. За каждые 10% коллекции начисляется премия.</p><div class="progressline"><i style="width:'+nextMuseum+'%"></i></div><small>Заполнение: '+nextMuseum+'% · получено наград: '+S.museum+'</small><button class="buy" data-world="museum" '+(Math.floor(regions/total*10)<=S.museum?'disabled':'')+'>Забрать награду</button></div>';
+ h+='<div class="worldcard"><h3>Секретные коллекции</h3><p>Собери необычные сочетания: три одинаковые цифры, элитный регион и спецсерии. За каждый набор — крупная награда.</p><small>Найдено спецсерий: '+secret+'</small><button class="buy" data-world="secret">Проверить коллекции</button></div>';
+ h+='<div class="worldcard"><h3>Сезонное событие</h3><p>'+eventName+': выполняй игровые действия, чтобы получать сезонные награды. Каждая 25-я крутка даёт бонус.</p><small>Событийных наград получено: '+S.eventsDone+'</small><button class="buy" data-world="event" '+(S.spins<25*(S.eventsDone+1)?'disabled':'')+'>Забрать награду</button></div>';
+ h+='<div class="worldcard"><h3>Автосалон и гараж</h3><p>Автомобили уже доступны в разделе «Гараж». Покупай машины, ставь на них редкие номера и увеличивай доход.</p><button class="buy" data-goto="gar">Открыть гараж</button></div>';
+ h+='<div class="worldcard"><h3>Личная коллекция</h3><p>Лучшие находки и редкие экземпляры можно хранить в инвентаре. Коллекционная стоимость учитывается в статистике профиля.</p><button class="buy" data-goto="game">Открыть инвентарь</button></div>';
+ h+='<div class="worldcard"><h3>История номеров</h3><p>Последние события и операции доступны в подробной статистике профиля.</p><button class="buy" data-goto="pro">Открыть статистику</button></div>';
+ h+='</div>';$('v-world').innerHTML=h;
+}
+function worldAction(k){
+ if(k==='auction'){
+  if(!S.inv.length)return;var i=rnd(S.inv.length),it=S.inv[i],mult=1.25+Math.random()*1.15,amt=Math.round(it.price*mult);S.inv.splice(i,1);S.bal+=amt;S.sold++;S.auctions++;S.auctionEarn+=amt;S.totalEarn+=amt;logEvent('Аукцион',it.plate+' · ставка ×'+mult.toFixed(2),amt);toast('Коллекционер купил номер за '+fmt(amt));
+ }else if(k==='workshop'){
+  if(!S.inv.length)return;var j=rnd(S.inv.length),x=S.inv[j],fee=Math.max(100,Math.round(x.price*.2));if(S.bal<fee){toast('Не хватает денег на мастерскую');return}S.bal-=fee;S.totalSpent+=fee;x.price=Math.round(x.price*1.25);x.worked=(x.worked||0)+1;S.workshop++;logEvent('Мастерская',x.plate+' · детейлинг',-fee);toast('Номер улучшен. Новая цена: '+fmt(x.price));
+ }else if(k==='trip'){
+  if(S.bal<25000)return;S.bal-=25000;S.totalSpent+=25000;var r=pick(ALLREG),fresh=!S.reg[r];S.reg[r]=(S.reg[r]||0)+1;S.expeditions++;var reward=15000+rnd(35001)+(fresh?25000:0);S.bal+=reward;S.totalEarn+=reward;S.regionsFound[r]=(S.regionsFound[r]||0)+1;logEvent('Экспедиция','Регион '+r+(fresh?' · новый регион':''),reward-25000);toast('Экспедиция: регион '+r+' · награда '+fmt(reward));
+ }else if(k==='business'){
+  var cost=Math.round(50000*Math.pow(1.8,S.bizLevel));if(S.bizLevel>=10||S.bal<cost)return;S.bal-=cost;S.totalSpent+=cost;S.bizLevel++;logEvent('Автобизнес','Уровень '+S.bizLevel,-cost);toast('Автобизнес улучшен до '+S.bizLevel+' уровня');
+ }else if(k==='museum'){
+  var target=Math.floor(Object.keys(S.reg).length/ALLREG.length*10);if(target<=S.museum)return;var reward=target*100000;S.museum=target;S.bal+=reward;S.totalEarn+=reward;logEvent('Музей','Награда за заполнение альбома '+target*10+'%',reward);toast('Музейная награда: '+fmt(reward));
+ }else if(k==='secret'){
+  var keys=Object.keys(S.cm),claimable=[];keys.forEach(function(q){if(!S.secretClaims[q])claimable.push(q)});if(!claimable.length){toast('Пока нет новых секретных наборов');return}var reward=claimable.length*75000;claimable.forEach(function(q){S.secretClaims[q]=1});S.bal+=reward;S.totalEarn+=reward;logEvent('Секретная коллекция',claimable.length+' новых наборов',reward);toast('Секретные коллекции: +'+fmt(reward));
+ }else if(k==='event'){
+  if(S.spins<25*(S.eventsDone+1))return;var reward=100000*(S.eventsDone+1);S.eventsDone++;S.bal+=reward;S.totalEarn+=reward;logEvent('Сезонное событие','Этап '+S.eventsDone,reward);toast('Сезонная награда: '+fmt(reward));
+ }
+ setBal(S.bal,true);save();render();world();
+}
+
 /* ---------- интерфейс ---------- */
 function render(){
  $("sSpins").textContent=S.spins;$("sSold").textContent=S.sold;$("sBest").textContent=S.best?S.best.plate:"—";
  $("invTitle").textContent="Инвентарь "+S.inv.length+"/"+cap();
  $("btnSnd").innerHTML=S.mute?I.off:I.on;
  var h="";if(!S.inv.length)h='<div class="empty">Пока пусто. Оставляй редкие номера.</div>';
- S.inv.forEach(function(it,i){h+='<div class="item">'+plateHTML(it.p)+'<div class="info"><b style="color:'+RAR[it.ri].c+'">'+RAR[it.ri].n+'</b>'+fmt(it.price)+'</div><button class="mini" data-i="'+i+'">Продать</button></div>'});
- $("inv").innerHTML=h;shop();
+ S.inv.forEach(function(it,i){h+='<div class="item">'+plateHTML(it.p)+'<div class="info"><b style="color:'+RAR[it.ri].c+'">'+RAR[it.ri].n+'</b>'+fmt(it.price)+(comboOf(it.p)?'<br>'+comboOf(it.p).s+' · '+it.p.reg:'')+'</div><button class="mini" data-i="'+i+'">Продать</button></div>'});
+ $("inv").innerHTML=h;check();shop();pro();world();
 }
-function showResult(r,q){
+function showResult(r,q){track(r);
  cur=r;var st=$("stage");
  st.style.setProperty("--rc",RAR[r.ri].c);st.style.setProperty("--rc2",RAR[r.ri].c2);st.setAttribute("data-r",r.ri);
- var rn=$("rname");rn.textContent=RAR[r.ri].n;rn.classList.remove("in");void rn.offsetWidth;rn.classList.add("in");
+ var rn=$("rname");rn.textContent=RAR[r.ri].n;rn.classList.remove("rin");void rn.offsetWidth;rn.classList.add("rin");
  $("tags").innerHTML=(r.tags.length?r.tags:["Без особенностей"]).map(function(t){return"<span>"+t+"</span>"}).join("");
- $("price").textContent=fmt(r.price);
+ $("cmb").innerHTML=comboCard(r.p);$("price").textContent=fmt(r.price);
  $("btnSell").innerHTML=I.tag+"Продать за "+fmt(r.price);
  $("actions").classList.add("on");
  var rg=$("ring");rg.classList.remove("go");void rg.offsetWidth;rg.classList.add("go");
@@ -328,7 +415,7 @@ function spin(){
  if(cur)sellCur();
  busy=true;$("btnSpin").disabled=$("btnSpin10").disabled=true;$("actions").classList.remove("on");
  var st=$("stage");st.setAttribute("data-r","-1");
- $("rname").textContent="";$("tags").innerHTML="";$("price").textContent="";
+ $("rname").textContent="";$("tags").innerHTML="";$("cmb").innerHTML="";$("price").textContent="";
  var r=analyze(gen()),p=r.p,fin=[p.l1,p.d[0],p.d[1],p.d[2],p.l2,p.l3,p.reg];
  if(r.ri===4){S.spins++;if(!S.best||r.pts>S.best.pts)S.best={plate:r.plate,pts:r.pts};
   cutscene(r,function(){busy=false;$("btnSpin").disabled=$("btnSpin10").disabled=false;var pb=$("plateBox");pb.classList.remove("sold");pb.innerHTML=plateHTML(p,false);showResult(r,true);save();render();afterSpin(r)});return}
@@ -352,31 +439,31 @@ function spin(){
 function sellCur(){
  if(!cur)return;
  fly($("plateBox"),Math.min(24,6+cur.ri*5));tone(1200,.1,"sine",.06);tone(1600,.2,"sine",.06,.08);
- S.bal+=cur.price;S.sold++;cur=null;setBal(S.bal,true);
+ S.bal+=cur.price;S.totalEarn+=cur.price;logEvent("Продажа",cur.plate,cur.price);S.sold++;cur=null;setBal(S.bal,true);
  $("actions").classList.remove("on");$("plateBox").classList.add("sold");$("stage").setAttribute("data-r","-1");
  save();render();
 }
 function keepCur(){
  if(!cur)return;
  if(S.inv.length>=cap()){$("price").textContent="Инвентарь полон";return}
- S.inv.push(cur);cur=null;$("actions").classList.remove("on");$("plateBox").classList.add("sold");$("stage").setAttribute("data-r","-1");
+ S.inv.push(cur);logEvent("В коллекцию",cur.plate,0);cur=null;$("actions").classList.remove("on");$("plateBox").classList.add("sold");$("stage").setAttribute("data-r","-1");
  tone(500,.08,"triangle",.06);save();render();
 }
 function sellInv(i,el){
  var it=S.inv[i];if(!it)return;
  fly(el,Math.min(20,5+it.ri*4));tone(1200,.1,"sine",.06);tone(1600,.2,"sine",.06,.08);
- S.bal+=it.price;S.sold++;S.inv.splice(i,1);setBal(S.bal,true);save();render();
+ S.bal+=it.price;S.totalEarn+=it.price;logEvent("Продажа",it.plate,it.price);S.sold++;S.inv.splice(i,1);setBal(S.bal,true);save();render();
 }
 function sellCheap(){
  var keep=[],sum=0;
- S.inv.forEach(function(it){if(it.ri<=1){sum+=it.price;S.sold++}else keep.push(it)});
+ S.inv.forEach(function(it){if(it.ri<=1){sum+=it.price;S.totalEarn+=it.price;logEvent("Быстрая продажа",it.plate,it.price);S.sold++}else keep.push(it)});
  if(!sum)return;
  fly($("btnSellCheap"),20);tone(1200,.1,"sine",.06);tone(1600,.2,"sine",.06,.08);
  S.inv=keep;S.bal+=sum;setBal(S.bal,true);save();render();
 }
 function guide(){
  var h="";RAR.forEach(function(r){h+='<i style="background:linear-gradient(90deg,'+r.c+','+r.c2+')">'+r.n+'</i>'});
- h+='<br>Цифры: тройки (777), лесенки (123), круглые сотни (500), зеркала (121), 007, 001.<br>Буквы: ААА, парные (АА), зеркала (А…А), слова (КОТ), серия ЕКХ.<br>Регион: блатные (77, 99, 197, 777…) и хорошие (50, 90, 16…) повышают редкость и цену. Если сошлись и цифры, и буквы, номер получает бонус за сочетание.';
+ h+='<br>Цифры: тройки (777), лесенки (123), круглые сотни (500), зеркала (121), 007, 001.<br>Буквы: ААА, парные (АА), зеркала (А…А), слова (КОТ), серия ЕКХ.<br>Регион: блатные (77, 99, 197, 777…) и хорошие (50, 90, 16…) повышают редкость и цену. Если сошлись и цифры, и буквы, номер получает бонус за сочетание.<br>Спецсерии (АМР, ЕКХ, ССС и другие) описаны по открытым источникам и народным данным. Официально номера ни за кем не закреплены.';
  $("guide").innerHTML=h;
 }
 
@@ -404,8 +491,8 @@ function cutscene(r,cb){
   var c=ctr(cpl);flash(1);o.classList.add("done");$("crays").classList.add("lit");
   winSound(4);tone(50,1.2,"sawtooth",.14);
   burst(c.x,c.y,RAR[4].p,260,16,4.5);setTimeout(function(){burst(c.x,c.y,RAR[4].p,160,11,3.5)},350);setTimeout(function(){burst(c.x,c.y,RAR[4].p,120,8,3)},800);
-  $("cbig").textContent="Мифический";$("cbig").classList.add("in");
-  $("ctags").innerHTML=r.tags.map(function(t){return"<span>"+t+"</span>"}).join("");$("cprice").textContent=fmt(r.price);
+  $("cbig").textContent="Мифический";$("cbig").classList.add("show");
+  $("ctags").innerHTML=r.tags.map(function(t){return"<span>"+t+"</span>"}).join("");$("cprice").textContent=fmt(r.price);$("cprice").insertAdjacentHTML("beforebegin",comboCard(p));
   $("cgo").classList.add("on");$("cskip").style.display="none";
   if(navigator.vibrate)navigator.vibrate([100,50,200]);
  }
@@ -422,7 +509,7 @@ function spin10(){
  if(busy)return;au();if(cur)sellCur();
  busy=true;$("btnSpin").disabled=$("btnSpin10").disabled=true;
  var rs_=[];var N=10+5*S.up.multi;for(var i=0;i<N;i++)rs_.push(analyze(gen()));
- rs_.sort(function(a,b){return a.pts-b.pts});
+ rs_.sort(function(a,b){return a.pts-b.pts});rs_.forEach(track);
  S.spins+=N;rs_.forEach(function(r){if(!S.best||r.pts>S.best.pts)S.best={plate:r.plate,pts:r.pts}});
  var tp=rs_[N-1].ri===4?N-1:-1,sum=0;rs_.forEach(function(r){sum+=r.price});
  var o=$("res");
@@ -459,12 +546,171 @@ function spin10(){
  }
  next();
 }
+var COMBOS=[];
+function C(s,r,b,t){(typeof s==="string"?[s]:s).forEach(function(x){COMBOS.push({s:x,r:r?r.split(","):0,b:b,t:t})})}
+var MSK="77,99,97,177,197,199";
+C("АМР","97",45,"Самая известная блатная серия. Неофициально — служебные машины высших органов власти. В 2006 году пришла на смену «флаговым» номерам.");
+C("ЕКХ",MSK,45,"«Еду как хочу». Неофициально — автомобили ФСО. Серия ЕКХ 99 пришла на смену ЕКХ 77. Сейчас её почти не выдают.");
+C("ЕКХ","93",30,"Неофициально — серия ФСО в Краснодарском крае.");
+C("ЕКХ","36",25,"Одна из «блатных» серий Воронежской области.");
+C("ЕКХ",0,25,"Знаменитая «еду как хочу». Вне Москвы это подражание столичной блатной серии.");
+C("ККХ","77",30,"Неофициально — автомобили МБ, ФСК и ФСБ. ГИБДД относилась к ним так же, как к ЕКХ.");
+C("ХКХ","77",30,"Часть серии неофициально была у ФСБ, часть позже оказалась у частных владельцев.");
+C("ООО","77",30,"До 1998 года — серия ФСБ, позже её выдавали автомобилям инвалидов. В народе «три Оли» и «три баранки».");
+C("ООО","99,97,177,199",20,"Сегодня серия в основном у частных владельцев и бизнеса.");
+C("ААА",MSK,20,"Престижная серия из трёх одинаковых букв. Сегодня чаще встречается у частных владельцев.");
+C(["АОО","ВОО","МОО","СОО"],"77",30,"Неофициально — автобаза Управления делами Президента.");
+C("КОО","77",25,"Большая часть серии — автопарк Конституционного суда.");
+C("ККК","99",20,"Сначала — фельдсвязь и ФАПСИ, сейчас в основном частные владельцы.");
+C("ССС","77",25,"Неофициально — Минсвязи и Фельдъегерская служба.");
+C("ССС","99",25,"Неофициально — ФНС, Гохран и ГУИН.");
+C("ССС","97",25,"Неофициально — российские спецслужбы.");
+C("СКА","77",30,"Неофициально — сотрудники ФСО.");
+C("АКР","177",25,"В 2007 году, после отмены «синих» номеров, часть серии А***КР 177 выдали сотрудникам МВД Москвы.");
+C("ТТТ","39",25,"Неофициально — УВД и ГИБДД Калининградской области.");
+C(["ККК","РРР"],"39",25,"Неофициально — администрация Калининградской области.");
+C("ООО","39",25,"Неофициально — УФСБ и прокуратура Калининградской области.");
+C("ААК","39",25,"Неофициально — администрация, УФСБ и прокуратура Калининградской области.");
+C("КМК","39",25,"Неофициально — ГИБДД, УФСБ и прокуратура Калининградской области.");
+C(["ТТТ","ООО"],"42",25,"Неофициально — администрация Кемеровской области. ТТТ в шутку расшифровывали как «Транспорт Товарища Тулеева».");
+C(["ТТТ","ООО"],"45",20,"Неофициально — администрация Курганской области.");
+C("ТТТ","29",20,"Неофициально — администрация Архангельской области.");
+C("ТТТ","11",25,"Неофициально — правительство Республики Коми и ФСБ республики.");
+C(["ХХХ","ССС","ККК"],"11",15,"Полублатные серии: личные автомобили сотрудников милиции.");
+C("ХХХ","25",20,"Неофициально — УВД или прокуратура Приморского края.");
+C("ООО","22",25,"Неофициально — администрация Алтайского края, по два номера у краевого суда и МЧС.");
+C(["ККК","ННН","ССС","МММ"],"22",10,"Коммерческая серия, созданная ГИБДД из экономических соображений.");
+C(["ВВВ","ЕЕЕ","ККК","ННН","ООО","РРР","УУУ"],"36",20,"Одна из «блатных» серий Воронежской области.");
+C("ККК","31",15,"Номера до 099 неофициально принадлежали чиновникам ГИБДД.");
+C("ООО","10",5,"Когда-то престижная серия Карелии, сегодня привилегий не даёт.");
+C("ХХХ",0,20,"Старая серия ГИБДД, использовавшаяся до замены на «синие» номера. Позже стала частной.");
+LET.forEach(function(x){if(!COMBOS.some(function(c){return c.s===x+x+x&&!c.r}))C(x+x+x,0,0,"Три одинаковые буквы — классическая «блатная» комбинация: в разных регионах её связывали с чиновниками и силовиками. Сегодня чаще у частных владельцев.")});
+function comboOf(p){var ls=p.l1+p.l2+p.l3,g=null;for(var i=0;i<COMBOS.length;i++){var c=COMBOS[i];if(c.s!==ls)continue;if(c.r){if(c.r.indexOf(p.reg)>=0)return c}else if(!g)g=c}return g}
+var RNG=[[1,136,"Правительство, Администрация Президента, Госдума, Совет Федерации"],[137,201,"Генеральная прокуратура"],[202,202,"Центральная избирательная комиссия"],[203,369,"МВД и другие федеральные структуры"],[370,400,"МЧС, МИД, ФСИН и другие структуры"],[401,489,"руководители исполнительной власти регионов"],[501,589,"руководители региональных парламентов"],[601,697,"Минобороны, Фельдъегерская служба и другие"],[698,999,"ФСБ и другие ведомства"]];
+function comboCard(p){var c=comboOf(p);if(!c)return"";var t=c.t;
+ if(c.s==="АМР"&&p.reg==="97"){var n=+p.d;for(var i=0;i<RNG.length;i++)if(n>=RNG[i][0]&&n<=RNG[i][1]){t+=" Блок цифр "+RNG[i][0]+"–"+RNG[i][1]+" неофициально относили к: "+RNG[i][2]+".";break}}
+ return'<div class="cmb"><b>Спецсерия '+c.s+' · '+p.reg+'</b><span>'+t+'</span><small>По открытым источникам. Официально номера ни за кем не закреплены.</small></div>'}
+var RANKS=[[0,"Новичок"],[50,"Любитель"],[300,"Коллекционер"],[1500,"Знаток номеров"],[6000,"Король номеров"]];
+var MILE=[[10,5000],[25,50000],[50,500000],[100,5000000],[ALLREG.length,50000000]];
+var QT=[
+ {t:"Сделай круток:",n:[20,40,80],r:[15000,30000,60000],g:function(){return S.spins-S.dq.s0}},
+ {t:"Открой кейсов:",n:[1,2,3],r:[20000,40000,70000],g:function(){return S.cs-S.dq.c0}},
+ {t:"Найди редких и выше:",n:[3,5,8],r:[20000,35000,60000],g:function(){return S.fr-S.dq.r0}}
+];
+function ups_(){var s=0;for(var k in S.up)s+=S.up[k];return s}
+var ACH=[
+ ["a1","Первый шаг","10 круток",function(){return S.spins>=10},5000],
+ ["a2","Азартный","100 круток",function(){return S.spins>=100},25000],
+ ["a3","Фанат номеров","1000 круток",function(){return S.spins>=1000},250000],
+ ["a4","Редкая находка","Найди редкий номер",function(){return S.mx>=1},10000],
+ ["a5","Эпичный день","Найди эпический номер",function(){return S.mx>=2},50000],
+ ["a6","Легенда","Найди легендарный номер",function(){return S.mx>=3},500000],
+ ["a7","Миф стал былью","Найди мифический номер",function(){return S.mx>=4},5000000],
+ ["a8","Кейсовик","Открой 10 кейсов",function(){return S.cs>=10},100000],
+ ["a9","Реформатор","Купи 5 улучшений",function(){return ups_()>=5},100000],
+ ["a10","Гаражист","Купи машину",function(){return S.cars.length>=1},100000],
+ ["a11","Автопарк","Купи 3 машины",function(){return S.cars.length>=3},2000000],
+ ["a12","Путешественник","Собери 25 регионов",function(){return Object.keys(S.reg).length>=25},100000],
+ ["a13","Знаток спецсерий","Найди 3 спецсерии",function(){return Object.keys(S.cm).length>=3},500000],
+ ["a14","Власть на дороге","Найди серию АМР 97",function(){return !!S.cm["АМР|97"]},3000000]
+];
+function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function daily(){var k=dayKey();if(!S.dq||S.dq.d!==k)S.dq={d:k,s0:S.spins,c0:S.cs,r0:S.fr,i:[rnd(3),rnd(3),rnd(3)],cl:[0,0,0]}}
+function pay(n,msg){S.bal+=n;setBal(S.bal,true);tone(880,.1,"triangle",.06);tone(1320,.2,"triangle",.06,.1);toast(msg+": +"+fmt(n))}
+function track(r){logEvent("Находка",r.plate+" · "+RAR[r.ri].n,r.price);var k=r.p.reg;S.reg[k]=(S.reg[k]||0)+1;if(r.ri>S.mx)S.mx=r.ri;if(r.ri>=1)S.fr++;var c=comboOf(r.p);if(c)S.cm[c.s+"|"+k]=1;check()}
+function check(){
+ var rg=Object.keys(S.reg).length;
+ MILE.forEach(function(m){if(rg>=m[0]&&S.mile.indexOf(m[0])<0){S.mile.push(m[0]);pay(m[1],"Альбом регионов, "+m[0])}});
+ ACH.forEach(function(a){if(!S.ach[a[0]]&&a[3]()){S.ach[a[0]]=1;pay(a[4],"Достижение: "+a[1])}});
+}
+function claimQ(i){daily();var q=QT[i],lv=S.dq.i[i];if(S.dq.cl[i]||q.g()<q.n[lv])return;S.dq.cl[i]=1;pay(q.r[lv],"Задание выполнено");save();render()}
+function claimBonus(){if(S.bk===dayKey())return;S.bk=dayKey();pay(bonusAmt(),"Бонус дня");save();render()}
+function pro(){
+ daily();
+ var n=S.spins,ri=0,i;for(i=0;i<RANKS.length;i++)if(n>=RANKS[i][0])ri=i;
+ var nx=RANKS[ri+1],pct=nx?Math.min(100,Math.round((n-RANKS[ri][0])/(nx[0]-RANKS[ri][0])*100)):100;
+ var rg=Object.keys(S.reg).length,tot=ALLREG.length,cm=Object.keys(S.cm).length,dk=dayKey();
+ var h='<div class="vh">Профиль</div><div class="up"><div class="ub"><b class="rk">'+RANKS[ri][1]+'</b><em>'+(nx?'До звания «'+nx[1]+'» ещё '+(nx[0]-n)+' круток':'Высшее звание')+'</em><div class="bar"><s style="width:'+pct+'%"></s></div></div></div>';
+ h+='<div class="stats2"><div><b>'+n+'</b>круток</div><div><b>'+rg+'/'+tot+'</b>регионов</div><div><b>'+cm+'</b>спецсерий</div></div>';
+ h+=prestigeBlock();h+='<div class="sec2">Ежедневные задания</div><div class="up"><div class="ub"><b>Бонус дня</b><em>Дней подряд: '+(S.sk||1)+'. Награда растёт до 7-го дня</em></div><button class="buy" data-bonus="1"'+(S.bk===dk?' disabled':'')+'>'+(S.bk===dk?'Получено':fmt(bonusAmt()))+'</button></div>';
+ QT.forEach(function(q,i){var lv=S.dq.i[i],need=q.n[lv],g=Math.min(q.g(),need),d=S.dq.cl[i];
+  h+='<div class="up"><div class="ub"><b>'+q.t+' '+need+'</b><em>'+g+' / '+need+'</em><div class="bar"><s style="width:'+(g/need*100)+'%"></s></div></div>'+(d?'<span class="maxb">Забрано</span>':'<button class="buy" data-q="'+i+'"'+(g>=need?'':' disabled')+'>'+fmt(q.r[lv])+'</button>')+'</div>'});
+ h+='<div class="sec2">Достижения</div><div class="achs">';
+ ACH.forEach(function(a){h+='<div class="ach'+(S.ach[a[0]]?' on':'')+'"><b>'+a[1]+'</b><em>'+a[2]+'</em><span>'+fmt(a[4])+'</span></div>'});
+ h+='</div><div class="sec2">Альбом регионов · '+rg+'/'+tot+'</div><div class="mile">'+MILE.map(function(m){return'<span class="'+(S.mile.indexOf(m[0])>=0?'on':'')+'">'+m[0]+' → '+fmt(m[1])+'</span>'}).join("")+'</div><div class="alb">';
+ [["e",ELITE],["g",GOOD],["",NORMAL]].forEach(function(gp){gp[1].slice().sort(function(a,b){return a-b}).forEach(function(c){h+='<i class="'+(S.reg[c]?'on '+gp[0]:'')+'">'+c+'</i>'})});
+ h+='</div>';
+ var invValue=S.inv.reduce(function(a,x){return a+x.price},0),carValue=CARS.reduce(function(a,c){return a+(S.cars.indexOf(c.id)>=0?c.p:0)},0),rarCounts=[0,0,0,0,0];S.inv.forEach(function(x){rarCounts[x.ri]++});
+ h+='<div class="sec2">Подробная статистика</div><div class="statgrid"><div class="statbox"><b>'+S.spins.toLocaleString('ru-RU')+'</b><span>Всего круток</span></div><div class="statbox"><b>'+S.sold.toLocaleString('ru-RU')+'</b><span>Продано номеров</span></div><div class="statbox"><b>'+fmt(S.totalEarn)+'</b><span>Заработано за сессию</span></div><div class="statbox"><b>'+fmt(S.totalSpent)+'</b><span>Потрачено за сессию</span></div><div class="statbox"><b>'+fmt(invValue)+'</b><span>Стоимость инвентаря</span></div><div class="statbox"><b>'+fmt(carValue)+'</b><span>Стоимость автопарка</span></div><div class="statbox"><b>'+S.cs+'</b><span>Открыто кейсов</span></div><div class="statbox"><b>'+S.fr+'</b><span>Редких находок</span></div><div class="statbox"><b>'+S.auctions+'</b><span>Аукционных сделок</span></div><div class="statbox"><b>'+S.expeditions+'</b><span>Экспедиций</span></div></div><div class="sec2">Редкости в инвентаре</div><div class="statgrid">'+RAR.map(function(r,i){return'<div class="statbox"><b style="color:'+r.c+'">'+rarCounts[i]+'</b><span>'+r.n+'</span></div>'}).join('')+'</div><div class="sec2">Последние операции</div>';
+ if(S.hist.length)h+=S.hist.slice(0,20).map(function(x){return'<div class="historyrow"><div><b>'+x.type+'</b><em>'+x.detail+' · '+x.d+'</em></div><b style="color:'+(x.amount>=0?'#22c55e':'#f97316')+'">'+(x.amount>0?'+':'')+fmt(x.amount)+'</b></div>'}).join('');else h+='<div class="empty">История появится после первых действий в игре.</div>';
+ $("v-pro").innerHTML=h;
+}
+var PB=[0,.05,.15,.4,1];
+var EVT=[{id:"ny",a:[12,15],b:[1,14]},{id:"sum",a:[6,1],b:[8,31]}];
+function evOn(id){var e=EVT.filter(function(x){return x.id===id})[0],d=new Date(),x=(d.getMonth()+1)*100+d.getDate(),a=e.a[0]*100+e.a[1],b=e.b[0]*100+e.b[1];return a<=b?(x>=a&&x<=b):(x>=a||x<=b)}
+function bonusAmt(){return 10000*Math.min(7,S.sk||1)*(evOn("ny")?2:1)}
+var PK=null,PRC=0,CT={l1:"А",d:"777",l2:"А",l3:"А",reg:"77"};
+var ORD=[
+ {n:"Тройка в цифрах",m:1.4,f:function(i){var d=i.p.d;return d[0]===d[1]&&d[1]===d[2]}},
+ {n:"Лесенка в цифрах",m:1.5,f:function(i){var d=i.p.d,a=+d[0],b=+d[1],c=+d[2];return(b===a+1&&c===b+1)||(b===a-1&&c===b-1)}},
+ {n:"Зеркало в цифрах",m:1.5,f:function(i){var d=i.p.d;return d[0]===d[2]&&d[0]!==d[1]}},
+ {n:"Номер с блатным регионом",m:1.4,f:function(i){return ELITE.indexOf(i.p.reg)>=0}},
+ {n:"Три одинаковые буквы",m:1.4,f:function(i){return i.p.l1===i.p.l2&&i.p.l2===i.p.l3}},
+ {n:"Номер со словом",m:1.5,f:function(i){return WORDS.indexOf(i.p.l1+i.p.l2+i.p.l3)>=0}},
+ {n:"Любая спецсерия",m:1.6,f:function(i){var c=comboOf(i.p);return !!c&&c.b>0}},
+ {n:"Эпический или выше",m:1.3,f:function(i){return i.ri>=2}},
+ {n:"Легендарный или выше",m:1.5,f:function(i){return i.ri>=3}}
+];
+function orders(){var k=dayKey();if(!S.ord||S.ord.d!==k){var ix=[0,1,2,3,4,5,6,7,8].sort(function(){return Math.random()-.5}).slice(0,4);S.ord={d:k,l:ix.map(function(t){return{t:t,m:ORD[t].m,done:0}})}}}
+function carCtl(x){return S.cp[x.id]?'<button class="mini" data-cx="'+x.id+'">Снять номер</button>':'<button class="mini" data-cp="'+x.id+'">Поставить номер</button>'}
+function pickFor(mode,key){
+ var h='<div class="pkh"><span>'+(mode==="car"?"Номер для машины":"Номер для заказа")+'</span><button class="mini" id="pkx">Закрыть</button></div>',n=0;
+ if(mode==="car")h+='<div class="note" style="margin:0 0 8px">Номер остаётся на машине и повышает её доход: обычный +0%, редкий +5%, эпический +15%, легендарный +40%, мифический +100%.</div>';
+ S.inv.forEach(function(it,i){var pay_;
+  if(mode==="ord"){var od=S.ord.l[key];if(od.done||!ORD[od.t].f(it))return;pay_="Заплатят "+fmt(Math.round(it.price*od.m))}else pay_="Доход машины +"+Math.round(PB[it.ri]*100)+"%";
+  n++;h+='<div class="item">'+plateHTML(it.p)+'<div class="info"><b style="color:'+RAR[it.ri].c+'">'+RAR[it.ri].n+'</b>'+pay_+'</div><button class="buy" data-pk="'+i+'">Выбрать</button></div>'});
+ if(!n)h+='<div class="empty">Подходящих номеров в инвентаре нет</div>';
+ $("pk").innerHTML='<div class="pkc">'+h+'</div>';$("pk").className="on";PK={mode:mode,key:key};
+}
+function closePk(){$("pk").className="";$("pk").innerHTML="";PK=null}
+function choose(i){var it=S.inv[i];if(!it||!PK)return;
+ if(PK.mode==="car"){if(S.cp[PK.key])return;S.cp[PK.key]=S.inv.splice(i,1)[0];toast("Номер установлен: доход +"+Math.round(PB[it.ri]*100)+"%")}
+ else{var od=S.ord.l[PK.key];if(!od||od.done||!ORD[od.t].f(it))return;var amt=Math.round(it.price*od.m);S.inv.splice(i,1);od.done=1;S.sold++;pay(amt,"Заказ выполнен")}
+ closePk();save();render()}
+function unseat(id){if(!S.cp[id])return;if(S.inv.length>=cap()){toast("Инвентарь полон");return}S.inv.push(S.cp[id]);delete S.cp[id];save();render()}
+function mkCost(r){var m=ELITE.indexOf(r.p.reg)>=0?3:(GOOD.indexOf(r.p.reg)>=0?1.5:1);return Math.round(RAR[r.ri].base*m*1.6/10)*10}
+function mkState(){var d=CT.d;if(!/^\d{3}$/.test(d)||+d<1)return{err:"Цифры: от 001 до 999"};
+ var p={l1:CT.l1,d:d,l2:CT.l2,l3:CT.l3,reg:CT.reg},r=analyze(p),c=comboOf(p),err="";
+ if(c&&c.b>=30)err="Служебные серии не продаются";else if(S.inv.length>=cap())err="Инвентарь полон";
+ return{p:p,r:r,cost:mkCost(r),err:err}}
+function mkPrev(){var s=mkState(),h;
+ if(!s.p)h='<div class="mkn">'+s.err+'</div>';
+ else h='<div class="mkp">'+plateHTML(s.p)+'</div><div class="mkn"><b style="color:'+RAR[s.r.ri].c+'">'+RAR[s.r.ri].n+'</b>'+(s.r.tags.length?' · '+s.r.tags.join(", "):"")+'</div><button class="buy" style="width:100%;padding:14px" data-mk="1"'+((s.err||S.bal<s.cost)?' disabled':'')+'>'+(s.err?s.err:'Заказать за '+fmt(s.cost))+'</button>';
+ $("mkPrev").innerHTML=h}
+function orderPlate(){var s=mkState();if(!s.p||s.err||S.bal<s.cost)return;au();S.bal-=s.cost;setBal(S.bal,true);s.r.custom=1;S.inv.push(s.r);tone(660,.1,"triangle",.06);tone(990,.18,"triangle",.06,.09);toast("Номер изготовлен и лежит в инвентаре");save();render()}
+function mkt(){
+ orders();
+ if(!$("mkOrd")){
+  var o=function(a){return a.map(function(x){return'<option>'+x+'</option>'}).join("")},rg=ALLREG.slice().sort(function(a,b){return a-b});
+  $("v-mk").innerHTML='<div class="vh">Рынок</div><div class="sec2" style="margin-top:0">Коллекционеры</div><div class="note">Каждый день четыре новых заказа. Коллекционер платит выше рынка, если номер подходит.</div><div id="mkOrd"></div><div class="sec2">Мастерская</div><div class="note">Закажи номер с нужными буквами, цифрами и регионом. Он стоит в 1,6 раза дороже рыночной цены, а шансов выпадения это не меняет. Служебные серии не продаются.</div><div class="mkf"><div><label>Буква</label><select id="ctl1">'+o(LET)+'</select></div><div><label>Цифры</label><input id="ctd" inputmode="numeric" maxlength="3" value="777"></div><div><label>Две буквы</label><div style="display:flex;gap:4px"><select id="ctl2">'+o(LET)+'</select><select id="ctl3">'+o(LET)+'</select></div></div></div><div class="mkf" style="grid-template-columns:1fr"><div><label>Регион</label><select id="ctr">'+o(rg)+'</select></div></div><div id="mkPrev"></div>';
+  $("ctr").value="77"}
+ var h="";
+ S.ord.l.forEach(function(od,i){var q=ORD[od.t];h+='<div class="up"><div class="ub"><b>'+q.n+'</b><em>Платит ×'+od.m+' от цены номера</em></div>'+(od.done?'<span class="maxb">Выполнен</span>':'<button class="buy" data-ord="'+i+'">Выбрать номер</button>')+'</div>'});
+ $("mkOrd").innerHTML=h;mkPrev();
+}
+function prReq(){return 50000000*Math.pow(3,S.stars)}
+function prestigeBlock(){var ok=S.bal>=prReq();return'<div class="sec2">Престиж</div><div class="up"><div class="ub"><b>Звёзды: <span class="star">'+S.stars+'</span></b><em>Каждая звезда: +2 места в инвентаре, +10% к доходу гаража'+(S.stars<1?', первая открывает кейс «Столичный»':'')+'. Шансов выпадения не меняет.</em><em>Нужно денег: '+fmt(prReq())+'. Сбрасываются деньги, инвентарь, улучшения и машины.</em></div><button class="buy" data-pr="1"'+(ok?'':' disabled')+'>'+(PRC&&Date.now()-PRC<5000?'Подтвердить':'Сменить эпоху')+'</button></div>'}
+function doPrestige(){if(busy||S.bal<prReq())return;
+ if(!PRC||Date.now()-PRC>5000){PRC=Date.now();toast("Нажми ещё раз за 5 секунд: прогресс будет сброшен");render();return}
+ PRC=0;S.stars++;S.bal=10000*S.stars;S.inv=[];S.up={inv:0,spd:0,multi:0,auto:0};S.cars=[];S.cp={};S.autoOn=0;S.ord=null;cur=null;
+ $("actions").classList.remove("on");$("rname").textContent="";$("tags").innerHTML="";$("cmb").innerHTML="";$("price").textContent="";
+ setBal(S.bal,false);save();render();go_("game");toast("Новая эпоха! Звёзд: "+S.stars)}
 var SPD=[1,.8,.62,.45];
-function cap(){return 15+5*S.up.inv}
+function cap(){return 15+5*S.up.inv+2*S.stars}
 function nice(n){var p=Math.pow(10,Math.floor(Math.log(n)/Math.LN10)-1);return Math.round(n/p)*p}
 var PRB=[[0,0],[.3,.3],[.6,.6],[.85,.85],[.95,.95]];
-function build(pd,pl){
- var d,l1=pick(LET),l2=pick(LET),l3=pick(LET);
+function build(pd,pl,rs){
+ var d,fr=0,l1=pick(LET),l2=pick(LET),l3=pick(LET);
  if(Math.random()<pd){var t=rnd(6);
   if(t===0||t===5){var n=1+rnd(9);d=""+n+n+n}
   else if(t===1){var s=rnd(8);d=""+s+(s+1)+(s+2);if(rnd(2))d=d.split("").reverse().join("")}
@@ -474,19 +720,22 @@ function build(pd,pl){
  }else d=("00"+(1+rnd(999))).slice(-3);
  if(Math.random()<pl){var u=rnd(5);
   if(u===0){l2=l3=l1}else if(u===1){l3=l2}else if(u===2){l3=l1}
-  else if(u===3){var w=pick(WORDS);l1=w[0];l2=w[1];l3=w[2]}else{l1="Е";l2="К";l3="Х"}}
- return{l1:l1,d:d,l2:l2,l3:l3,reg:genRegion()};
+  else if(u===3){var w=pick(WORDS);l1=w[0];l2=w[1];l3=w[2]}else{var cx_=pick(COMBOS);l1=cx_.s[0];l2=cx_.s[1];l3=cx_.s[2];if(cx_.r)fr=pick(cx_.r)}}
+ return{l1:l1,d:d,l2:l2,l3:l3,reg:rs?pick(rs):(fr||genRegion())};
 }
-function genRar(ri){var best=null,bd=9;for(var t=0;t<1500;t++){var r=analyze(build(PRB[ri][0],PRB[ri][1]));if(r.ri===ri)return r;var df=Math.abs(r.ri-ri);if(df<bd){bd=df;best=r}}return best}
+function genRar(ri,rs){var best=null,bd=9;for(var t=0;t<1500;t++){var r=analyze(build(PRB[ri][0],PRB[ri][1],rs));if(r.ri===ri)return r;var df=Math.abs(r.ri-ri);if(df<bd){bd=df;best=r}}return best}
 var POOL=[[],[],[],[],[]];
-function poolPick(ri){if(POOL[ri].length<6)POOL[ri].push(genRar(ri));return pick(POOL[ri])}
+var LASTP=null;function poolPick(ri){while(POOL[ri].length<14)POOL[ri].push(genRar(ri));var x,t=0;do{x=pick(POOL[ri])}while(x===LASTP&&t++<6);LASTP=x;return x}
 function wroll(w){var r=Math.random()*100,s=0;for(var i=0;i<w.length;i++){s+=w[i];if(r<s)return i}return w.length-1}
 var CASES=[
  {id:"yard",n:"Дворовый",cost:390,w:[88,11,1,0,0],c:"#8a93a6",d:"Недорого, для старта"},
  {id:"city",n:"Городской",cost:4000,w:[0,87,12,1,0],c:"#3b9bff",d:"Гарантия: редкий и выше"},
  {id:"stat",n:"Статусный",cost:30000,w:[0,0,90,9.5,.5],c:"#b36bff",d:"Гарантия: эпический и выше"},
  {id:"elite",n:"Элитный",cost:210000,w:[0,0,0,93,7],c:"#ffb020",d:"Гарантия: легендарный и выше"},
- {id:"myth",n:"Мифический",cost:1340000,w:[0,0,0,0,100],c:"#ff3b5c",d:"Гарантированный мифический номер"}
+ {id:"myth",n:"Мифический",cost:1340000,w:[0,0,0,0,100],c:"#ff3b5c",d:"Гарантированный мифический номер"},
+ {id:"cap",n:"Столичный",cost:69000,w:[0,65,26,8,1],c:"#22d3ee",d:"Только московские блатные регионы",rg:["77","99","97","177","197","199","777","797","799"],st:1},
+ {id:"ny",n:"Новогодний",cost:56000,w:[0,60,32,7.5,.5],c:"#e11d48",d:"Событие до 14 января. Только Петербург: 78, 98, 178, 198",rg:["78","98","178","198"],ev:"ny"},
+ {id:"sum",n:"Курортный",cost:6600,w:[30,55,13,2,0],c:"#f59e0b",d:"Событие до 31 августа. Только Краснодарский край: 23, 93, 123",rg:["23","93","123"],ev:"sum"}
 ];
 var CR='<svg class="crate" viewBox="0 0 64 64"><path d="M32 6l24 12v28L32 58 8 46V18z" fill="currentColor" stroke="none"/><path d="M32 6l24 12-24 12L8 18z" fill="rgba(255,255,255,.4)" stroke="none"/><path d="M8 18l24 12v28L8 46z" fill="rgba(0,0,0,.38)" stroke="none"/><path d="M32 30v28" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><circle cx="32" cy="34" r="3.5" fill="#fff" stroke="none"/></svg>';
 var CARSVG='<svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4H3z"/><path d="M5 12h14"/><circle cx="7.5" cy="15.5" r="1.3"/><circle cx="16.5" cy="15.5" r="1.3"/></svg>';
@@ -506,16 +755,17 @@ var CARS=[
  {id:"urus",n:"Ламборгини Урус",p:140000000,c:"#ffb020"},
  {id:"chiron",n:"Бугатти Широн",p:480000000,c:"#ff3b5c"}
 ];
-var NAV=[["game","Игра",'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="9" r=".8"/><circle cx="9" cy="15" r=".8"/><circle cx="15" cy="15" r=".8"/></svg>'],["cases","Кейсы",'<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>'],["up","Улучшения",'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/><path d="M5 21h14"/></svg>'],["gar","Гараж",CARSVG]];
-function ipm(){var s=0;CARS.forEach(function(c){if(S.cars.indexOf(c.id)>=0)s+=c.p/200});return s}
+var NAV=[["game","Игра",'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="9" r=".8"/><circle cx="9" cy="15" r=".8"/><circle cx="15" cy="15" r=".8"/></svg>'],["cases","Кейсы",'<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>'],["mk","Рынок",'<svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg>'],["up","Прокачка",'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/><path d="M5 21h14"/></svg>'],["gar","Гараж",CARSVG],["pro","Профиль",'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'],["world","Автомир",'<svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6v6h-3v-2H6v2H3z"/><circle cx="7" cy="14" r="1.5"/><circle cx="17" cy="14" r="1.5"/><path d="M5 7l2-3h10l2 3"/></svg>']];
+function ipm(){var s=0;CARS.forEach(function(c){if(S.cars.indexOf(c.id)>=0)s+=c.p/200*(1+(S.cp[c.id]?PB[S.cp[c.id].ri]:0))});return (s*(1+.1*S.stars))+(S.bizLevel||0)*2500}
 function refreshBuy(){var b=document.querySelectorAll("button[data-cost]");for(var i=0;i<b.length;i++)b[i].disabled=S.bal<+b[i].getAttribute("data-cost")}
 function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2600)}
-function go_(v){["game","cases","up","gar"].forEach(function(k){$("v-"+k).classList.toggle("on",k===v)});var n=document.querySelectorAll("#nav .nv");for(var i=0;i<n.length;i++)n[i].classList.toggle("on",n[i].getAttribute("data-v")===v);window.scrollTo(0,0)}
+function go_(v){["game","cases","mk","up","gar","pro","world"].forEach(function(k){$("v-"+k).classList.toggle("on",k===v)});var n=document.querySelectorAll("#nav .nv");for(var i=0;i<n.length;i++)n[i].classList.toggle("on",n[i].getAttribute("data-v")===v);window.scrollTo(0,0)}
 function shop(){
  var h='<div class="vh">Кейсы</div><div class="note">Цена кейса немного выше средней стоимости того, что в нём лежит. Кейсы нужны, чтобы быстрее охотиться за редкими номерами.</div>';
  CASES.forEach(function(c){
+  if(c.ev&&!evOn(c.ev))return;var lk=c.st&&S.stars<c.st;
   var ch=c.w.map(function(w,i){return w?'<span><i style="background:'+RAR[i].c+'"></i>'+RAR[i].n+' '+w+'%</span>':''}).join("");
-  h+='<div class="cc" style="--c:'+c.c+'">'+CR+'<div class="cb"><b>'+c.n+'</b><em>'+c.d+'</em><div class="odds">'+ch+'</div></div><button class="buy" data-case="'+c.id+'" data-cost="'+c.cost+'"'+(S.bal<c.cost?' disabled':'')+'>'+fmt(c.cost)+'</button></div>'});
+  h+='<div class="cc'+(lk?' lock':'')+'" style="--c:'+c.c+'">'+CR+'<div class="cb"><b>'+c.n+(c.ev?'<span class="tag">СОБЫТИЕ</span>':'')+'</b><em>'+(lk?'Нужна звезда престижа: '+c.st:c.d)+'</em><div class="odds">'+ch+'</div></div><button class="buy" data-case="'+c.id+'" data-cost="'+c.cost+'"'+(S.bal<c.cost||lk?' disabled':'')+'>'+fmt(c.cost)+'</button></div>'});
  $("v-cases").innerHTML=h;
  var u='<div class="vh">Улучшения</div><div class="note">Улучшения экономят время и место. Шансы выпадения номеров они не меняют.</div>';
  UP.forEach(function(x){
@@ -526,21 +776,21 @@ function shop(){
  var g='<div class="vh">Гараж</div><div class="note">Машины приносят доход, пока игра открыта, и немного, пока тебя нет (до 30 минут). Окупаются за 200 минут.</div><div class="inc">Доход: <b>'+fmt(ipm())+' / мин</b></div>';
  CARS.forEach(function(x){
   var own=S.cars.indexOf(x.id)>=0;
-  g+='<div class="up car'+(own?' own':'')+'" style="--c:'+x.c+'"><div class="ui">'+CARSVG+'</div><div class="ub"><b>'+x.n+'</b><em>+'+fmt(x.p/200)+' / мин</em></div>'+(own?'<span class="maxb">В гараже</span>':'<button class="buy" data-car="'+x.id+'" data-cost="'+x.p+'"'+(S.bal<x.p?' disabled':'')+'>'+fmt(x.p)+'</button>')+'</div>'});
+  g+='<div class="up car'+(own?' own':'')+'" style="--c:'+x.c+'"><div class="ui">'+CARSVG+'</div><div class="ub"><b>'+x.n+'</b><em>+'+fmt(x.p/200*(1+(S.cp[x.id]?PB[S.cp[x.id].ri]:0)))+' / мин</em>'+(own&&S.cp[x.id]?plateHTML(S.cp[x.id].p):'')+'</div>'+(own?carCtl(x):'<button class="buy" data-car="'+x.id+'" data-cost="'+x.p+'"'+(S.bal<x.p?' disabled':'')+'>'+fmt(x.p)+'</button>')+'</div>'});
  $("v-gar").innerHTML=g;
- $("btnSpin10").innerHTML=I.spin+"<span>×"+(10+5*S.up.multi)+"</span>";
+ $("btnSpin10").innerHTML=I.spin+"<span>×"+(10+5*S.up.multi)+"</span>";mkt();
  var ab=$("btnAuto");ab.style.display=S.up.auto?"flex":"none";ab.className="autob"+(S.autoOn?" on":"");ab.textContent=S.autoOn?"Авто-крутка: включена":"Авто-крутка: выключена";
 }
-function buyUp(k){var x=UP.filter(function(u){return u.k===k})[0],l=S.up[k];if(!x||l>=x.max)return;var c=x.cost(l);if(S.bal<c)return;au();S.bal-=c;S.up[k]++;setBal(S.bal,true);tone(660,.1,"triangle",.06);tone(990,.18,"triangle",.06,.09);toast(x.t+": уровень "+S.up[k]);save();render()}
-function buyCar(id){var x=CARS.filter(function(u){return u.id===id})[0];if(!x||S.cars.indexOf(id)>=0||S.bal<x.p)return;au();S.bal-=x.p;S.cars.push(id);setBal(S.bal,true);winSound(2);toast(x.n+" теперь в гараже");save();render()}
+function buyUp(k){var x=UP.filter(function(u){return u.k===k})[0],l=S.up[k];if(!x||l>=x.max)return;var c=x.cost(l);if(S.bal<c)return;au();S.bal-=c;S.totalSpent=(S.totalSpent||0)+c;logEvent("Прокачка",x.t+" · уровень "+(l+1),-c);S.up[k]++;setBal(S.bal,true);tone(660,.1,"triangle",.06);tone(990,.18,"triangle",.06,.09);toast(x.t+": уровень "+S.up[k]);save();render()}
+function buyCar(id){var x=CARS.filter(function(u){return u.id===id})[0];if(!x||S.cars.indexOf(id)>=0||S.bal<x.p)return;au();S.bal-=x.p;S.totalSpent=(S.totalSpent||0)+x.p;logEvent("Покупка автомобиля",x.n,-x.p);S.cars.push(id);setBal(S.bal,true);winSound(2);toast(x.n+" теперь в гараже");save();render()}
 function afterSpin(r){if(!S.autoOn||!S.up.auto)return;setTimeout(function(){if(!S.autoOn||busy)return;if(cur){if(r.ri>=2&&S.inv.length<cap())keepCur();else sellCur()}spin()},1100)}
 function openCase(id){
  var c=CASES.filter(function(x){return x.id===id})[0];
- if(!c||busy||S.bal<c.cost)return;au();
+ if(!c||busy||S.bal<c.cost||(c.st&&S.stars<c.st)||(c.ev&&!evOn(c.ev)))return;au();
  if(cur)sellCur();
  busy=true;$("btnSpin").disabled=$("btnSpin10").disabled=true;
- S.bal-=c.cost;setBal(S.bal,true);S.spins++;
- var r=genRar(wroll(c.w));
+ S.bal-=c.cost;setBal(S.bal,true);S.spins++;S.cs++;
+ var r=genRar(wroll(c.w),c.rg);
  if(!S.best||r.pts>S.best.pts)S.best={plate:r.plate,pts:r.pts};
  var W=40,o=$("cs"),its=[];
  for(var i=0;i<46;i++)its.push(i===W?r:poolPick(wroll(c.w)));
@@ -564,9 +814,11 @@ function openCase(id){
 function initExtra(){
  $("nav").innerHTML=NAV.map(function(n,i){return'<button class="nv'+(i?'':' on')+'" data-v="'+n[0]+'">'+n[2]+'<span>'+n[1]+'</span></button>'}).join("");
  $("nav").onclick=function(e){var b=e.target.closest(".nv");if(b)go_(b.getAttribute("data-v"))};
- ["v-cases","v-up","v-gar"].forEach(function(id){$(id).onclick=function(e){var b=e.target.closest("button[data-cost]");if(!b||b.disabled)return;var a;if(a=b.getAttribute("data-case"))openCase(a);else if(a=b.getAttribute("data-up"))buyUp(a);else buyCar(b.getAttribute("data-car"))}});
+ ["v-cases","v-up","v-gar","v-pro","v-mk","v-world"].forEach(function(id){$(id).onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var d=b.dataset;if(d.case)openCase(d.case);else if(d.up)buyUp(d.up);else if(d.bonus)claimBonus();else if(d.q)claimQ(+d.q);else if(d.car)buyCar(d.car);else if(d.cp)pickFor("car",d.cp);else if(d.cx)unseat(d.cx);else if(d.ord)pickFor("ord",+d.ord);else if(d.mk)orderPlate();else if(d.pr)doPrestige();else if(d.world)worldAction(d.world);else if(d.goto)go_(d.goto)}});
+ $("pk").onclick=function(e){if(e.target.id==="pk"||e.target.id==="pkx")return closePk();var b=e.target.closest("button[data-pk]");if(b)choose(+b.getAttribute("data-pk"))};
+ $("v-mk").oninput=$("v-mk").onchange=function(e){if(!$("ctl1"))return;if(e.target.id==="ctd")e.target.value=e.target.value.replace(/\D/g,"").slice(0,3);CT.l1=$("ctl1").value;CT.d=$("ctd").value;CT.l2=$("ctl2").value;CT.l3=$("ctl3").value;CT.reg=$("ctr").value;mkPrev()};
  $("btnAuto").onclick=function(){S.autoOn=S.autoOn?0:1;save();render();if(S.autoOn&&!busy)spin()};
- S.autoOn=0;var now=Date.now();
+ S.autoOn=0;var now=Date.now();var dk_=dayKey();if(S.ld!==dk_){S.sk=(S.ld===dayKey(new Date(now-864e5)))?S.sk+1:1;S.ld=dk_}
  if(S.t&&ipm()){var dt=Math.min(1800,(now-S.t)/1000);if(dt>20){var gn=Math.floor(ipm()/60*dt);S.bal+=gn;setBal(S.bal,false);setTimeout(function(){toast("Пока тебя не было: +"+fmt(gn))},600)}}
  S.t=now;shop();
  var n=0;setInterval(function(){var p=ipm();S.t=Date.now();if(p){S.bal+=p/60;setBal(S.bal,false)}refreshBuy();if(++n%5===0)save()},1000);
@@ -577,7 +829,7 @@ $("btnKeep").innerHTML=I.bag+"В инвентарь";
 $("btnSpin").onclick=spin;$("btnSell").onclick=sellCur;$("btnKeep").onclick=keepCur;$("btnSellCheap").onclick=sellCheap;
 $("btnSnd").onclick=function(){S.mute=S.mute?0:1;save();render();if(!S.mute)tone(800,.1,"triangle",.06)};
 $("inv").onclick=function(e){var b=e.target.closest("button[data-i]");if(b)sellInv(+b.getAttribute("data-i"),b)};
-load();guide();render();setBal(S.bal,false);initExtra();
+load();guide();render();world();setBal(S.bal,false);initExtra();
 $("plateBox").innerHTML=plateHTML({l1:"А",d:"000",l2:"А",l3:"А",reg:"77"},true);
 </script>
 </body>
